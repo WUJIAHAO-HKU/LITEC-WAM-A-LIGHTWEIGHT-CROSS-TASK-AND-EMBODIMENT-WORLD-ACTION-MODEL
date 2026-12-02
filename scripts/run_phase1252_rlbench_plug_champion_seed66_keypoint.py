@@ -1,0 +1,53 @@
+#!/usr/bin/env python3
+"""Preservation screen for the train-only Plug RGB-D keypoint adapter."""
+
+from __future__ import annotations
+
+import os
+
+
+os.environ["PHASE1100_RANK"] = "0"
+import run_phase1100_rlbench_plug_selection_rank as base  # noqa: E402
+
+
+runner = base.runner
+runner.SEEDS = (730066,)
+parent_policy_command = runner.policy_command
+CHECKPOINT = (
+    "/root/blockdata1/eiwam_rlbench_results/"
+    "phase1251_rlbench_plug_front_keypoint/plug_front_keypoint.pt"
+)
+
+
+def policy_command(adapter, port):
+    return parent_policy_command(adapter, port) + [
+        "--trajectory-route-plug-front-keypoint",
+        CHECKPOINT,
+    ]
+
+
+runner.policy_command = policy_command
+runner.SUMMARY_SCHEMA = (
+    "sparseroute-wam.rlbench-phase1252-plug-champion-seed66-keypoint.v1"
+)
+runner.POLICY_METADATA_EXTRA = {
+    **runner.POLICY_METADATA_EXTRA,
+    "phase1252_front_keypoint_preservation": {
+        "episode_indices": [66, 66],
+        "maximum_train_episode_index": 63,
+        "parent_candidate": "phase913 composite via phase1100 rank0",
+        "keypoint_checkpoint": CHECKPOINT,
+        "keypoint_parameter_count": 177833,
+        "train_only_four_fold_endpoint_mean_mm": 4.2167,
+        "shared_body_frozen": True,
+        "embodiment_adapter_frozen": True,
+        "simulator_privileged_state_used": False,
+        "official_validation_data_used": False,
+        "sealed_test_data_used": False,
+        "used_for_parameter_selection": True,
+    },
+}
+
+
+if __name__ == "__main__":
+    runner.main()

@@ -1,28 +1,28 @@
-# What this public release contains
+# Release scope
 
-This repository provides a small, independently runnable portion of the project:
+The December 2026 update expands this repository from an evaluation toolkit to the project development source.
 
-- Statistical evaluation utilities, including Wilson intervals and exact paired tests.
-- The reported aggregate counts used by those utilities.
-- A typed policy-interface contract and dimension checks.
-- Evaluation protocols and illustrated project documentation.
+## Included
 
-The metrics utility is adapted from the experiment aggregation code, with local paths removed and input validation added. The interface specification documents the manuscript; it contains no learned model. Aggregate counts are distinguished from raw rollout records throughout.
+- Shared backbone, sparse experts/router, prediction and feedback modules, adapters and action interfaces.
+- Data readers, normalization, training, adaptation, checkpoint-selection and evaluation source.
+- Historical experiment launchers, aggregation scripts, tests and configurations.
+- SO-ARM101 recording, training, inference and live-control source, with a blank device-configuration example.
+- Existing aggregate-statistics utilities, protocols and illustrated README.
+- RoboChallenge clients with their upstream licenses and attribution retained.
 
-## Withheld components
+`source_manifest.json` inventories the imported development files and their SHA-256 checksums. It identifies source files, not executed experiments or a checkpoint-to-result mapping.
 
-The following are not part of this release:
+## External assets
 
-- The shared backbone implementation, sparse expert/router implementation, learned feedback modules, embodiment adapters, task-specific residual modules, and action codecs.
-- Training recipes, fine-tuning pipelines, checkpoint selection tools, weights, and optimizer states.
-- Raw demonstrations, physical recordings, intermediate caches, and unpublished per-trial logs.
-- Hardware drivers, calibration, serial-port mappings, network configuration, deployment credentials, and live control scripts.
-- Internal notes, historical repositories, paper editing backups, local paths, identities, affiliations, and commit history from the research workspace.
+Datasets, raw recordings, model weights, optimizer states, simulator installations, virtual environments, logs and caches are not included in Git. Credentials, device configuration, calibration and editing backups are also excluded. The core algorithm and training implementations are included.
 
-Consequently, this package can reproduce calculations from reported counts, but cannot independently reproduce learned-policy results. No download link for withheld components is implied.
+Training and evaluation require the appropriate datasets, checkpoints and environments. Historical launchers may require stage-specific artifacts. This source release does not claim that a fresh checkout reproduces every reported result without those assets. See the [development guide](DEVELOPMENT.md).
 
-## Anonymous review distribution
+## Review copies
 
-Anonymizing file contents and commit metadata does not anonymize a GitHub account. A review copy must use an anonymous hosting address or an anonymized supplementary ZIP. Check relative links, image metadata, archive contents, and any hosting redirects before linking the review copy in the manuscript.
+The GitHub account identifies its owner. An anonymous review copy requires an independently checked anonymous distribution. This update does not automatically refresh an anonymous mirror.
 
-The README uses local SVG assets and does not embed analytics, visitor counters, external badges, author profiles, or institution logos.
+## Licensing
+
+Project-owned code uses the root MIT license. Code under `external/RoboChallengeInference*` retains upstream CC BY-NC-SA 4.0 licensing and is not relicensed under MIT. See [third-party notices](THIRD_PARTY.md).

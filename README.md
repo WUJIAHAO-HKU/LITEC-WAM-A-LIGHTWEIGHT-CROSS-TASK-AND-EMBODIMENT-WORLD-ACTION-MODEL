@@ -2,7 +2,7 @@
 <h3 align="center">A Lightweight Cross Task and Embodiment World Action Model</h3>
 
 <p align="center">
-  <a href="#getting-started"><img src="assets/badges/python.svg" alt="Python 3.10+"></a>
+  <a href="#getting-started"><img src="assets/badges/python.svg" alt="Python 3.11+"></a>
   <a href="#results"><img src="assets/badges/results.svg" alt="Results: simulation and real-robot evaluation"></a>
   <a href="docs/protocols.md"><img src="assets/badges/protocols.svg" alt="Evaluation protocols"></a>
   <a href="LICENSE"><img src="assets/badges/license.svg" alt="License: MIT"></a>
@@ -75,15 +75,17 @@ For ARX5, the seven-task equal-weight average is **91.86% episode agreement** on
 
 ## Getting started
 
-This release provides the **evaluation utilities, reported aggregate counts, and policy interface specification**. The core model, training pipeline, checkpoints, raw recordings, and hardware-control code are not included; see [release scope](docs/release_scope.md).
+**Full development source is now included.** [Core models](src/sparseroute_wam/models) · [Training and evaluation](scripts) · [SO-ARM101](lebero%20realrobot) · [Development guide](docs/DEVELOPMENT.md)
 
-Download the repository and run the following commands from its root with Python 3.10 or newer:
+This release includes the core model, sparse dynamics experts, embodiment adapters, training and evaluation scripts, and SO-ARM101 control and recording code. The existing evaluation toolkit remains available. Start with the [development guide](docs/DEVELOPMENT.md) for source entry points and environment setup; see [release scope](docs/release_scope.md) for required external assets.
+
+Download the repository and run the following commands from its root with Python 3.11 or newer:
 
 ```bash
 python -m pip install -e .
 python -m litec_wam_public.report --results data/paper_results.json
 python examples/inspect_policy_interface.py
-python -m unittest discover -s tests -v
+python -m unittest discover -s tests -p 'test_statistics.py' -v
 ```
 
 The report recomputes success rates, Wilson confidence intervals, the ARX5 task average, and paired tests from the published counts. The interface example checks input/output dimensions. Neither command runs the learned policy or generates new rollouts.
@@ -101,4 +103,4 @@ The report recomputes success rates, Wilson confidence intervals, the ARX5 task 
 
 ## License
 
-The released code is available under the [MIT License](LICENSE).
+Project-owned code is available under the [MIT License](LICENSE). The bundled RoboChallengeInference code retains its upstream CC BY-NC-SA 4.0 license; see [third-party notices](docs/THIRD_PARTY.md).

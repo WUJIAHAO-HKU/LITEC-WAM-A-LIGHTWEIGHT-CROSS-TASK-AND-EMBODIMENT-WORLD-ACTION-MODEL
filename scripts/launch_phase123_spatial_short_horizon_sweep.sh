@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="${ROOT:-/root/blockdata/SparseRoute-WAM-Paper}"
+OUT="${ROOT}/results/phase123_rlbench_spatial_short_horizon_sweep"
+mkdir -p "${OUT}"; cd "${ROOT}"
+export PYTHONPATH="${ROOT}/src:${ROOT}/scripts${PYTHONPATH:+:${PYTHONPATH}}"
+tasks=(
+  close_box plug_charger_in_power_supply toilet_seat_down
+  put_umbrella_in_umbrella_stand slide_cabinet_open pick_and_lift
+  open_box open_microwave unplug_charger toilet_seat_up open_fridge
+)
+pids=()
+for spec in "128:20261528" "256:20261656"; do
+  rank="${spec%%:*}"; seed="${spec##*:}"; dir="${OUT}/lookahead_4_r${rank}"
+  mkdir -p "${dir}"
+  /root/miniconda3/envs/libero/bin/python -u scripts/train_phase121_rlbench_spatial_keypose_route.py \
+    --manifest manifests/rlbench_eiwam_mt15_phase82_full_query_spatial.json \
+    --base-checkpoint results/phase52_hard15_finetune/all_s300_lr5e4/model_final.pt \
+    --adapter-checkpoint results/phase82_rlbench_query_spatial_full10k/adapter_best.pt \
+    --feature-cache-root data/rlbench_mt15_feature_cache \
+    --spatial-cache-root data/rlbench_mt15_spatial_cache_g16 \
+    --output-dir "${dir}" --tasks "${tasks[@]}" \
+    --lookahead-frames 4 --rank "${rank}" --steps 6000 \
+    --batch-size 128 --workers 8 --learning-rate 1e-4 --weight-decay 1e-4 \
+    --eval-every 200 --seed "${seed}" >"${dir}/train.log" 2>&1 &
+  pids+=("$!")
+done
+rc=0; for pid in "${pids[@]}"; do if ! wait "${pid}"; then rc=1; fi; done
+exit "${rc}"

@@ -4,12 +4,17 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "litec-wam-public"
-version = "0.1.0"
-description = "Public statistics and policy-interface tools for LiteC-WAM"
-requires-python = ">=3.10"
+version = "0.2.0"
+description = "LiteC-WAM models, training, evaluation, and robot deployment source"
+requires-python = ">=3.11"
 license = {file = "LICENSE"}
 readme = "README.md"
 dependencies = []
+
+[project.optional-dependencies]
+model = ["numpy>=1.26", "h5py>=3.10", "torch>=2.4", "pillow>=10"]
+vision = ["opencv-python", "matplotlib", "imageio", "imageio-ffmpeg"]
+streaming = ["stream-unzip==0.0.101", "pycryptodome==3.23.0", "stream-inflate==0.0.43"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

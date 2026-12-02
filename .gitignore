@@ -23,6 +23,23 @@ dist/
 checkpoints/
 recordings/
 private/
-training/
-robot_control/
 logs/
+
+# Runtime data and machine-specific robot settings
+*.log
+*.jsonl
+*.zip
+*.tar
+*.tar.gz
+*.pre_*
+/lebero realrobot/config.json
+/lebero realrobot/config.local_pc.json
+/lebero realrobot/tape_camera_binding.json
+/lebero realrobot/robot_motion_fault.json
+/lebero realrobot/calibration/
+/lebero realrobot/data/
+/lebero realrobot/probe_output/
+/results/
+/cache/
+/envs/
+/vendor/
