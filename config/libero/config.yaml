@@ -1,0 +1,5 @@
+assets: /root/blockdata/fruit-picking/project/果实采摘VLA/BenchMark/LIBERO/libero/libero/assets
+bddl_files: /root/blockdata/fruit-picking/project/果实采摘VLA/BenchMark/LIBERO/libero/libero/bddl_files
+benchmark_root: /root/blockdata/fruit-picking/project/果实采摘VLA/BenchMark/LIBERO/libero/libero
+datasets: /root/blockdata/fruit-picking/project/果实采摘VLA/BenchMark/LIBERO/libero/datasets
+init_states: /root/blockdata/fruit-picking/project/果实采摘VLA/BenchMark/LIBERO/libero/libero/init_files

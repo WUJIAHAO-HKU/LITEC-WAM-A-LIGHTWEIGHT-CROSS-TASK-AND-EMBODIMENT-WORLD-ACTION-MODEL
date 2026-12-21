@@ -1,0 +1,45 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+build/
+dist/
+.pytest_cache/
+.env
+.env.*
+*.pem
+*.key
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.h5
+*.hdf5
+*.npy
+*.npz
+*.mp4
+*.avi
+checkpoints/
+recordings/
+private/
+logs/
+
+# Runtime data and machine-specific robot settings
+*.log
+*.jsonl
+*.zip
+*.tar
+*.tar.gz
+*.pre_*
+/lebero realrobot/config.json
+/lebero realrobot/config.local_pc.json
+/lebero realrobot/tape_camera_binding.json
+/lebero realrobot/robot_motion_fault.json
+/lebero realrobot/calibration/
+/lebero realrobot/data/
+/lebero realrobot/probe_output/
+/results/
+/cache/
+/envs/
+/vendor/

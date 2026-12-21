@@ -1,0 +1,27 @@
+{
+  "leader_left": "",
+  "leader_right": "",
+  "follower_left": "",
+  "follower_right": "",
+  "serial_numbers": {
+    "leader_left": "",
+    "leader_right": "",
+    "follower_left": "",
+    "follower_right": ""
+  },
+  "cameras": {
+    "left_wrist": null,
+    "right_wrist": null,
+    "front": null
+  },
+  "cameras_qualified": false,
+  "leader_id": "eiwam_bimanual_leader",
+  "follower_id": "eiwam_bimanual_follower",
+  "width": 640,
+  "height": 480,
+  "fps": 30,
+  "max_relative_target": 0.5,
+  "teleop_fps": 5,
+  "teleop_time_s": 2.0,
+  "max_initial_pose_gap": 15.0
+}

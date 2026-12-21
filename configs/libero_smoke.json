@@ -1,0 +1,15 @@
+{
+  "context_frames": 5,
+  "horizon": 8,
+  "image_size": 64,
+  "action_dim": 7,
+  "primary_hidden": 992,
+  "primary_experts": 8,
+  "primary_top_k": 2,
+  "primary_total_parameters": 72223510,
+  "primary_estimated_active_parameters": 48588118,
+  "gpu_memory_cap_gib": 50.0,
+  "gpu_memory_warning_gib": 48.0,
+  "precision": "bfloat16",
+  "initial_suites": ["libero_spatial", "libero_object"]
+}
